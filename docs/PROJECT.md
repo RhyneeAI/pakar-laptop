@@ -14,7 +14,7 @@ Aplikasi web untuk membantu pengguna mendapatkan **diagnosis awal** kerusakan la
 ## 2. Ruang Lingkup
 
 **Termasuk:**
-- 7 jenis kerusakan: RAM, HDD/SSD, Baterai, Motherboard, Layar LCD, Sistem Pendingin, Sistem Operasi.
+- 7 jenis kerusakan dan 22 gejala: RAM, HDD/SSD, Baterai & Adaptor, Motherboard, Layar LCD, Sistem Pendingin, Sistem Operasi.
 - Konsultasi/diagnosis dengan memilih (mencentang) gejala yang dialami — tanpa input tingkat keyakinan pengguna.
 - Perhitungan CF dan kombinasi CF beserta penjelasan langkah perhitungannya.
 - Halaman daftar kerusakan & gejala (read-only).
@@ -156,7 +156,7 @@ diagnose(selectedSymptomCodes):
   - minimal 1 gejala harus dipilih sebelum diagnosis dijalankan
 ```
 
-Wajib ada unit test, minimal: kombinasi positif, negatif, beda tanda, dan contoh perhitungan pada `KNOWLEDGE_BASE.md` §4 (K06 = 0.9832, K01 = 0.4, K04 = 0.3).
+Wajib ada unit test, minimal: kombinasi positif, negatif, beda tanda, dan contoh perhitungan pada `KNOWLEDGE_BASE.md` §4 (K06 = 0.86, K01 = 0.76, K07 = 0.4, K02 = 0.3).
 
 ## 8. Fitur & Halaman
 
