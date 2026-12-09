@@ -30,3 +30,9 @@ pnpm-debug.log*
 # Office lock files
 ~$*.docx
 .~lock.*#
+
+# Tooling cache
+.eslintcache
+*.tsbuildinfo
+__screenshots__/
+*.timestamp-*-*.mjs

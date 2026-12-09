@@ -2,7 +2,7 @@
 
 > **Status:** DRAF v0.4 — nilai MB/MD masih berupa estimasi awal berdasarkan referensi umum dan **wajib divalidasi oleh pakar/teknisi** sebelum dipakai sebagai data final.
 
-Dokumen ini adalah sumber kebenaran (*single source of truth*) untuk data yang nanti diimplementasikan ke `src/data/knowledgeBase.ts`. Setiap perubahan data sebaiknya diubah di sini dulu, lalu disinkronkan ke kode.
+Dokumen ini adalah sumber kebenaran (*single source of truth*) untuk data yang nanti diimplementasikan ke `src/data/knowledgeBase.js`. Setiap perubahan data sebaiknya diubah di sini dulu, lalu disinkronkan ke kode.
 
 ---
 

@@ -31,7 +31,7 @@ Aplikasi web untuk membantu pengguna mendapatkan **diagnosis awal** kerusakan la
 |-----------|---------|
 | Framework | Vue 3 (Composition API, `<script setup>`) |
 | Build tool | Vite |
-| Bahasa | TypeScript |
+| Bahasa | JavaScript (ES Modules + JSDoc) |
 | Routing | Vue Router |
 | State | Pinia |
 | Styling | Tailwind CSS |
@@ -39,7 +39,7 @@ Aplikasi web untuk membantu pengguna mendapatkan **diagnosis awal** kerusakan la
 | Lint/format | ESLint + Prettier |
 | Deploy | Static hosting (GitHub Pages / Netlify / Vercel) |
 
-Arsitektur **full client-side**: basis pengetahuan disimpan sebagai data statis TypeScript, perhitungan CF dijalankan di browser.
+Arsitektur **full client-side**: basis pengetahuan disimpan sebagai data statis JavaScript, perhitungan CF dijalankan di browser.
 
 ## 4. Arsitektur
 
@@ -47,18 +47,18 @@ Arsitektur **full client-side**: basis pengetahuan disimpan sebagai data statis 
 flowchart LR
   U[Pengguna] --> UI[Vue Views & Components]
   UI --> S[Pinia Store: diagnosis]
-  S --> E[Inference Engine: certaintyFactor.ts]
-  E --> KB[(Knowledge Base: knowledgeBase.ts)]
+  S --> E[Inference Engine: certaintyFactor.js]
+  E --> KB[(Knowledge Base: knowledgeBase.js)]
   S --> LS[(localStorage: riwayat)]
   E --> S --> UI
 ```
 
 Komponen sistem pakar:
-- **Basis pengetahuan** → `src/data/knowledgeBase.ts`
-- **Mesin inferensi** → `src/engine/certaintyFactor.ts` (fungsi murni, tanpa ketergantungan Vue)
+- **Basis pengetahuan** → `src/data/knowledgeBase.js`
+- **Mesin inferensi** → `src/engine/certaintyFactor.js` (fungsi murni, tanpa ketergantungan Vue)
 - **Antarmuka pengguna** → `src/views/*`, `src/components/*`
 
-## 5. Struktur Folder (rencana)
+## 5. Struktur Folder
 
 ```
 sistem-pakar/
@@ -67,77 +67,95 @@ sistem-pakar/
 │   └── KNOWLEDGE_BASE.md
 ├── public/
 ├── src/
+│   ├── __tests__/
+│   │   └── App.spec.js
 │   ├── assets/
-│   ├── components/        # SymptomCard, CertaintySelector, ResultCard, CalculationTable, ...
+│   │   └── main.css
+│   ├── components/
+│   │   ├── common/
+│   │   │   └── PageHeader.vue
+│   │   └── layout/
+│   │       ├── AppFooter.vue
+│   │       └── AppHeader.vue
 │   ├── data/
-│   │   └── knowledgeBase.ts   # damages, symptoms, rules, certaintyOptions
+│   │   └── knowledgeBase.js   # damages, symptoms, rules, interpretations
 │   ├── engine/
-│   │   ├── certaintyFactor.ts
-│   │   └── certaintyFactor.spec.ts
+│   │   ├── __tests__/
+│   │   │   └── certaintyFactor.spec.js
+│   │   └── certaintyFactor.js
 │   ├── router/
-│   │   └── index.ts
+│   │   └── index.js
 │   ├── stores/
-│   │   ├── diagnosis.ts
-│   │   └── history.ts
-│   ├── types/
-│   │   └── index.ts
+│   │   ├── diagnosis.js
+│   │   └── history.js
 │   ├── views/
 │   │   ├── HomeView.vue
 │   │   ├── DiagnosisView.vue
 │   │   ├── ResultView.vue
 │   │   ├── KnowledgeBaseView.vue
 │   │   ├── HistoryView.vue
-│   │   └── AboutView.vue
+│   │   ├── AboutView.vue
+│   │   └── NotFoundView.vue
 │   ├── App.vue
-│   └── main.ts
+│   └── main.js
 ├── index.html
 ├── package.json
+├── vite.config.js
+├── vitest.config.js
 └── README.md
 ```
 
-## 6. Model Data (TypeScript)
+## 6. Model Data (JSDoc)
 
-```ts
-export interface Damage {
-  code: string;          // "K01"
-  name: string;          // "Kerusakan RAM"
-  category: 'hardware' | 'software';
-  description: string;
-  solutions: string[];
+Struktur data didokumentasikan lewat JSDoc di `src/data/knowledgeBase.js`, `src/engine/certaintyFactor.js`, dan `src/stores/history.js`:
+
+```js
+// Damage
+{
+  code: 'K01',
+  name: 'Kerusakan RAM',
+  category: 'hardware', // 'hardware' | 'software'
+  description: '...',
+  solutions: ['...'],
 }
 
-export interface Symptom {
-  code: string;          // "G01"
-  description: string;
+// Symptom
+{
+  code: 'G01',
+  description: '...',
 }
 
-export interface Rule {
-  damageCode: string;    // "K01"
-  symptomCode: string;   // "G02"
-  mb: number;            // 0..1
-  md: number;            // 0..1
+// Rule
+{
+  damageCode: 'K01',
+  symptomCode: 'G02',
+  mb: 0.8, // 0..1
+  md: 0.1, // 0..1
   // expert CF = mb - md (computed)
 }
 
-export interface CalculationStep {
-  symptomCode: string;
-  cf: number;            // expert CF of the rule (mb - md)
-  combinedCf: number;    // running combined value
+// CalculationStep
+{
+  symptomCode: 'G02',
+  cf: 0.7,         // expert CF of the rule (mb - md)
+  combinedCf: 0.7, // running combined value
 }
 
-export interface DiagnosisResult {
-  damage: Damage;
-  cf: number;            // final CF
-  percentage: number;    // cf * 100
-  interpretation: string;
-  steps: CalculationStep[];
+// DiagnosisResult
+{
+  damage: Damage,
+  cf: 0.7,
+  percentage: 70,
+  interpretation: 'Yakin',
+  steps: CalculationStep[],
 }
 
-export interface HistoryEntry {
-  id: string;
-  createdAt: string;     // ISO date
-  selectedSymptomCodes: string[];
-  results: DiagnosisResult[];
+// HistoryEntry
+{
+  id: 'uuid',
+  createdAt: '2026-12-09T...',
+  selectedSymptomCodes: ['G02'],
+  results: [{ damageCode: 'K01', cf: 0.7, percentage: 70 }],
 }
 ```
 
@@ -183,9 +201,9 @@ Wajib ada unit test, minimal: kombinasi positif, negatif, beda tanda, dan contoh
 
 1. [x] Analisis dokumen & draf basis pengetahuan
 2. [ ] Validasi basis pengetahuan dengan pakar/teknisi
-3. [ ] Scaffold project Vue 3 + Vite + TS + Tailwind + Pinia + Router + Vitest
-4. [ ] Implementasi `knowledgeBase.ts` dan types
-5. [ ] Implementasi mesin CF + unit test
+3. [x] Scaffold project Vue 3 + Vite + JS + Tailwind + Pinia + Router + Vitest
+4. [x] Implementasi `knowledgeBase.js`
+5. [x] Implementasi mesin CF + unit test
 6. [ ] Halaman Diagnosis & Hasil
 7. [ ] Halaman Basis Pengetahuan, Riwayat, Tentang
 8. [ ] Polishing UI, responsive, aksesibilitas
