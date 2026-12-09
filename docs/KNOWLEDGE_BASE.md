@@ -1,6 +1,6 @@
 # Draf Basis Pengetahuan — Sistem Pakar Diagnosis Kerusakan Laptop (Certainty Factor)
 
-> **Status:** DRAF v0.4 — nilai MB/MD masih berupa estimasi awal berdasarkan referensi umum dan **wajib divalidasi oleh pakar/teknisi** sebelum dipakai sebagai data final.
+> **Status:** DRAF v0.3 — nilai MB/MD masih berupa estimasi awal berdasarkan referensi umum dan **wajib divalidasi oleh pakar/teknisi** sebelum dipakai sebagai data final.
 
 Dokumen ini adalah sumber kebenaran (*single source of truth*) untuk data yang nanti diimplementasikan ke `src/data/knowledgeBase.js`. Setiap perubahan data sebaiknya diubah di sini dulu, lalu disinkronkan ke kode.
 
@@ -31,17 +31,21 @@ Dokumen ini adalah sumber kebenaran (*single source of truth*) untuk data yang n
 | G05 | Laptop sering *restart* sendiri secara tiba-tiba |
 | G06 | Terdengar bunyi klik/berdetak dari dalam laptop |
 | G07 | Muncul pesan *"No bootable device"* / *"Operating system not found"* |
-| G08 | Baterai cepat habis atau persentasenya turun drastis |
-| G09 | Baterai tidak mengisi daya / lampu indikator charging tidak menyala saat charger terpasang |
-| G10 | Baterai menggembung (casing bawah atau touchpad terangkat) |
-| G11 | Laptop pernah terkena cairan atau tercium bau hangus |
-| G12 | Muncul garis vertikal/horizontal pada layar |
-| G13 | Layar sangat gelap, tetapi gambar samar terlihat saat disenter |
-| G14 | Layar retak, terdapat bercak "bocor tinta", atau *dead pixel* |
-| G15 | Laptop terasa sangat panas |
-| G16 | Kipas berbunyi kasar/berisik atau tidak berputar sama sekali |
-| G17 | Laptop terjebak *boot loop* / gagal masuk ke desktop |
-| G18 | Sering muncul pesan error sistem, aplikasi *crash*, atau program asing/*pop-up* |
+| G08 | File sering hilang, rusak, atau tidak bisa dibuka |
+| G09 | Baterai cepat habis atau persentasenya turun drastis |
+| G10 | Laptop hanya bisa menyala jika charger terpasang |
+| G11 | Baterai tidak mengisi daya / lampu indikator charging tidak menyala saat charger terpasang |
+| G12 | Baterai menggembung (casing bawah atau touchpad terangkat) |
+| G13 | Port USB, audio, atau perangkat bawaan lain tidak berfungsi |
+| G14 | Laptop pernah terkena cairan atau tercium bau hangus |
+| G15 | Muncul garis vertikal/horizontal pada layar |
+| G16 | Layar sangat gelap, tetapi gambar samar terlihat saat disenter |
+| G17 | Layar retak, terdapat bercak "bocor tinta", atau *dead pixel* |
+| G18 | Laptop terasa sangat panas |
+| G19 | Kipas berbunyi kasar/berisik atau tidak berputar sama sekali |
+| G20 | Laptop mati sendiri saat menjalankan aplikasi berat |
+| G21 | Laptop terjebak *boot loop* / gagal masuk ke desktop |
+| G22 | Sering muncul pesan error sistem, aplikasi *crash*, atau program asing/*pop-up* |
 
 ---
 
@@ -63,46 +67,50 @@ Rumus: **CF<sub>pakar</sub> = MB − MD**
 | G04 | 0.5 | 0.2 | 0.3 |
 | G06 | 0.9 | 0.1 | 0.8 |
 | G07 | 0.9 | 0.1 | 0.8 |
+| G08 | 0.8 | 0.1 | 0.7 |
 
 ### K03 — Kerusakan Baterai & Adaptor
 | Gejala | MB | MD | CF |
 |--------|----|----|----|
 | G01 | 0.7 | 0.1 | 0.6 |
-| G08 | 0.8 | 0.1 | 0.7 |
-| G09 | 0.8 | 0.2 | 0.6 |
-| G10 | 1.0 | 0.0 | 1.0 |
+| G09 | 0.8 | 0.1 | 0.7 |
+| G10 | 0.9 | 0.1 | 0.8 |
+| G11 | 0.8 | 0.2 | 0.6 |
+| G12 | 1.0 | 0.0 | 1.0 |
 
 ### K04 — Kerusakan Motherboard
 | Gejala | MB | MD | CF |
 |--------|----|----|----|
 | G01 | 0.6 | 0.2 | 0.4 |
 | G02 | 0.6 | 0.2 | 0.4 |
-| G09 | 0.4 | 0.2 | 0.2 |
-| G11 | 0.9 | 0.1 | 0.8 |
+| G11 | 0.4 | 0.2 | 0.2 |
+| G13 | 0.8 | 0.2 | 0.6 |
+| G14 | 0.9 | 0.1 | 0.8 |
 
 ### K05 — Kerusakan Layar LCD
 | Gejala | MB | MD | CF |
 |--------|----|----|----|
-| G12 | 0.9 | 0.1 | 0.8 |
-| G13 | 0.8 | 0.1 | 0.7 |
-| G14 | 1.0 | 0.0 | 1.0 |
+| G15 | 0.9 | 0.1 | 0.8 |
+| G16 | 0.8 | 0.1 | 0.7 |
+| G17 | 1.0 | 0.0 | 1.0 |
 
 ### K06 — Kerusakan Sistem Pendingin
 | Gejala | MB | MD | CF |
 |--------|----|----|----|
 | G05 | 0.5 | 0.2 | 0.3 |
-| G15 | 0.9 | 0.1 | 0.8 |
-| G16 | 0.9 | 0.1 | 0.8 |
+| G18 | 0.9 | 0.1 | 0.8 |
+| G19 | 0.9 | 0.1 | 0.8 |
+| G20 | 0.8 | 0.2 | 0.6 |
 
 ### K07 — Kerusakan Sistem Operasi
 | Gejala | MB | MD | CF |
 |--------|----|----|----|
 | G04 | 0.6 | 0.2 | 0.4 |
 | G07 | 0.4 | 0.2 | 0.2 |
-| G17 | 0.9 | 0.1 | 0.8 |
-| G18 | 0.8 | 0.2 | 0.6 |
+| G21 | 0.9 | 0.1 | 0.8 |
+| G22 | 0.8 | 0.2 | 0.6 |
 
-**Total:** 7 kerusakan, 18 gejala, 25 aturan.
+**Total:** 7 kerusakan, 22 gejala, 29 aturan.
 
 ### Matriks Ringkas (CF pakar)
 
@@ -115,17 +123,21 @@ Rumus: **CF<sub>pakar</sub> = MB − MD**
 | G05 | 0.4 | | | | | 0.3 | |
 | G06 | | 0.8 | | | | | |
 | G07 | | 0.8 | | | | | 0.2 |
-| G08 | | | 0.7 | | | | |
-| G09 | | | 0.6 | 0.2 | | | |
-| G10 | | | 1.0 | | | | |
-| G11 | | | | 0.8 | | | |
-| G12 | | | | | 0.8 | | |
-| G13 | | | | | 0.7 | | |
-| G14 | | | | | 1.0 | | |
-| G15 | | | | | | 0.8 | |
-| G16 | | | | | | 0.8 | |
-| G17 | | | | | | | 0.8 |
-| G18 | | | | | | | 0.6 |
+| G08 | | 0.7 | | | | | |
+| G09 | | | 0.7 | | | | |
+| G10 | | | 0.8 | | | | |
+| G11 | | | 0.6 | 0.2 | | | |
+| G12 | | | 1.0 | | | | |
+| G13 | | | | 0.6 | | | |
+| G14 | | | | 0.8 | | | |
+| G15 | | | | | 0.8 | | |
+| G16 | | | | | 0.7 | | |
+| G17 | | | | | 1.0 | | |
+| G18 | | | | | | 0.8 | |
+| G19 | | | | | | 0.8 | |
+| G20 | | | | | | 0.6 | |
+| G21 | | | | | | | 0.8 |
+| G22 | | | | | | | 0.6 |
 
 ---
 
@@ -143,14 +155,14 @@ Pengguna cukup **memilih (mencentang) gejala** yang dialami. Tidak ada input tin
 
 ### Contoh Perhitungan
 
-Pengguna memilih gejala: **G04** (sering BSOD), **G05** (sering restart sendiri), **G15** (laptop sangat panas).
+Pengguna memilih gejala: **G04** (sering BSOD), **G05** (sering restart sendiri), **G18** (laptop sangat panas).
 
 **K01 (RAM):** G04 = 0.6, G05 = 0.4
 - 0.6 + 0.4 × (1 − 0.6) = **0.76** → **76.00%**
 
 **K02 (Hard Disk / SSD):** G04 = 0.3 → **30.00%**
 
-**K06 (Sistem Pendingin):** G05 = 0.3, G15 = 0.8
+**K06 (Sistem Pendingin):** G05 = 0.3, G18 = 0.8
 - 0.3 + 0.8 × (1 − 0.3) = **0.86** → **86.00%**
 
 **K07 (Sistem Operasi):** G04 = 0.4 → **40.00%**
