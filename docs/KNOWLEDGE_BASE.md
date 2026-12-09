@@ -1,6 +1,6 @@
 # Draf Basis Pengetahuan — Sistem Pakar Diagnosis Kerusakan Laptop (Certainty Factor)
 
-> **Status:** DRAF v0.1 — nilai MB/MD masih berupa estimasi awal berdasarkan referensi umum dan **wajib divalidasi oleh pakar/teknisi** sebelum dipakai sebagai data final.
+> **Status:** DRAF v0.2 — nilai MB/MD masih berupa estimasi awal berdasarkan referensi umum dan **wajib divalidasi oleh pakar/teknisi** sebelum dipakai sebagai data final.
 
 Dokumen ini adalah sumber kebenaran (*single source of truth*) untuk data yang nanti diimplementasikan ke `src/data/knowledgeBase.ts`. Setiap perubahan data sebaiknya diubah di sini dulu, lalu disinkronkan ke kode.
 
@@ -185,26 +185,11 @@ Rumus: **CF<sub>pakar</sub> = MB − MD**
 
 ---
 
-## 4. Skala Keyakinan Pengguna (CF<sub>user</sub>)
+## 4. Mekanisme Perhitungan
 
-Pengguna menjawab setiap gejala dengan tingkat keyakinan berikut:
+Pengguna cukup **memilih (mencentang) gejala** yang dialami. Tidak ada input tingkat keyakinan pengguna.
 
-| Jawaban | Nilai CF<sub>user</sub> |
-|---------|-------------------------|
-| Tidak | 0.0 |
-| Tidak tahu | 0.2 |
-| Mungkin | 0.4 |
-| Kemungkinan besar | 0.6 |
-| Hampir pasti | 0.8 |
-| Pasti | 1.0 |
-
-> Gejala dengan jawaban **Tidak** (0.0) tidak ikut dihitung.
-
----
-
-## 5. Mekanisme Perhitungan
-
-1. **CF per aturan:** `CF(H,E) = CF_pakar × CF_user`
+1. **CF per aturan:** `CF(H,E) = MB − MD` (CF pakar) untuk setiap gejala terpilih yang berhubungan dengan hipotesis.
 2. **Kombinasi** (dilakukan bertahap untuk setiap hipotesis):
    - Keduanya ≥ 0: `CF1 + CF2 × (1 − CF1)`
    - Keduanya < 0: `CF1 + CF2 × (1 + CF1)`
@@ -214,32 +199,23 @@ Pengguna menjawab setiap gejala dengan tingkat keyakinan berikut:
 
 ### Contoh Perhitungan
 
-Pengguna memilih:
+Pengguna memilih gejala: **G05** (sering restart sendiri), **G26** (laptop sangat panas), **G27** (kipas berbunyi kasar), **G29** (mati sendiri saat aplikasi berat).
 
-| Gejala | Jawaban | CF<sub>user</sub> |
-|--------|---------|-------------------|
-| G26 — Laptop terasa sangat panas | Pasti | 1.0 |
-| G27 — Kipas berbunyi kasar | Hampir pasti | 0.8 |
-| G29 — Mati sendiri saat aplikasi berat | Mungkin | 0.4 |
-| G05 — Sering restart sendiri | Kemungkinan besar | 0.6 |
+Gejala dikombinasikan berurutan sesuai kode gejala.
 
-**K06 (Sistem Pendingin):**
-- G26: 0.8 × 1.0 = 0.80
-- G27: 0.7 × 0.8 = 0.56
-- G29: 0.6 × 0.4 = 0.24
-- G05: 0.3 × 0.6 = 0.18
-- Kombinasi: 0.80 + 0.56 × (1 − 0.80) = **0.912**
-- 0.912 + 0.24 × (1 − 0.912) = **0.93312**
-- 0.93312 + 0.18 × (1 − 0.93312) = **0.94516** → **94.52%**
+**K06 (Sistem Pendingin):** G05 = 0.3, G26 = 0.8, G27 = 0.7, G29 = 0.6
+- 0.3 + 0.8 × (1 − 0.3) = **0.86**
+- 0.86 + 0.7 × (1 − 0.86) = **0.958**
+- 0.958 + 0.6 × (1 − 0.958) = **0.9832** → **98.32%**
 
-**K01 (RAM):** G05: 0.4 × 0.6 = 0.24 → **24.00%**
-**K04 (Motherboard):** G05: 0.3 × 0.6 = 0.18 → **18.00%**
+**K01 (RAM):** G05 = 0.4 → **40.00%**
+**K04 (Motherboard):** G05 = 0.3 → **30.00%**
 
-**Kesimpulan:** Kerusakan Sistem Pendingin (94.52%).
+**Kesimpulan:** Kerusakan Sistem Pendingin (98.32%), dengan kemungkinan lain Kerusakan RAM (40.00%) dan Kerusakan Motherboard (30.00%).
 
 ---
 
-## 6. Interpretasi Tingkat Keyakinan
+## 5. Interpretasi Tingkat Keyakinan
 
 | Rentang CF | Interpretasi |
 |------------|--------------|
@@ -251,7 +227,7 @@ Pengguna memilih:
 
 ---
 
-## 7. Solusi / Saran Penanganan Awal
+## 6. Solusi / Saran Penanganan Awal
 
 ### K01 — Kerusakan RAM
 1. Matikan laptop, lepas charger dan baterai (jika bisa dilepas).
@@ -302,7 +278,7 @@ Pengguna memilih:
 
 ---
 
-## 8. Catatan Validasi (untuk tim)
+## 7. Catatan Validasi (untuk tim)
 
 - [ ] Validasi daftar gejala dengan teknisi/pakar.
 - [ ] Validasi nilai MB/MD setiap aturan.

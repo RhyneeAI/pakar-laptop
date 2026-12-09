@@ -15,7 +15,7 @@ Aplikasi web untuk membantu pengguna mendapatkan **diagnosis awal** kerusakan la
 
 **Termasuk:**
 - 7 jenis kerusakan: RAM, HDD/SSD, Baterai, Motherboard, Layar LCD, Sistem Pendingin, Sistem Operasi.
-- Konsultasi/diagnosis dengan input tingkat keyakinan pengguna.
+- Konsultasi/diagnosis dengan memilih (mencentang) gejala yang dialami — tanpa input tingkat keyakinan pengguna.
 - Perhitungan CF dan kombinasi CF beserta penjelasan langkah perhitungannya.
 - Halaman daftar kerusakan & gejala (read-only).
 - Riwayat diagnosis disimpan di browser (`localStorage`).
@@ -119,21 +119,9 @@ export interface Rule {
   // expert CF = mb - md (computed)
 }
 
-export interface CertaintyOption {
-  label: string;         // "Pasti"
-  value: number;         // 1.0
-}
-
-export interface UserAnswer {
-  symptomCode: string;
-  userCf: number;
-}
-
 export interface CalculationStep {
   symptomCode: string;
-  expertCf: number;
-  userCf: number;
-  ruleCf: number;        // expertCf * userCf
+  cf: number;            // expert CF of the rule (mb - md)
   combinedCf: number;    // running combined value
 }
 
@@ -148,7 +136,7 @@ export interface DiagnosisResult {
 export interface HistoryEntry {
   id: string;
   createdAt: string;     // ISO date
-  answers: UserAnswer[];
+  selectedSymptomCodes: string[];
   results: DiagnosisResult[];
 }
 ```
@@ -156,27 +144,26 @@ export interface HistoryEntry {
 ## 7. Spesifikasi Mesin Inferensi
 
 ```ts
-expertCf(rule)            = rule.mb - rule.md
-ruleCf(rule, userCf)      = expertCf(rule) * userCf
+ruleCf(rule)              = rule.mb - rule.md
 combine(cf1, cf2):
   if cf1 >= 0 && cf2 >= 0 -> cf1 + cf2 * (1 - cf1)
   if cf1 < 0  && cf2 < 0  -> cf1 + cf2 * (1 + cf1)
   else                    -> (cf1 + cf2) / (1 - min(|cf1|, |cf2|))
-diagnose(answers):
-  - abaikan jawaban dengan userCf = 0
-  - untuk setiap damage: kumpulkan rule yang gejalanya dijawab,
+diagnose(selectedSymptomCodes):
+  - untuk setiap damage: kumpulkan rule yang gejalanya dipilih,
     kombinasikan bertahap sesuai urutan kode gejala, simpan langkahnya
   - buang damage dengan CF <= 0, urutkan menurun
+  - minimal 1 gejala harus dipilih sebelum diagnosis dijalankan
 ```
 
-Wajib ada unit test, minimal: kombinasi positif, negatif, beda tanda, dan contoh perhitungan pada `KNOWLEDGE_BASE.md` §5 (K06 = 0.94516).
+Wajib ada unit test, minimal: kombinasi positif, negatif, beda tanda, dan contoh perhitungan pada `KNOWLEDGE_BASE.md` §4 (K06 = 0.9832, K01 = 0.4, K04 = 0.3).
 
 ## 8. Fitur & Halaman
 
 | Halaman | Route | Fungsi |
 |---------|-------|--------|
 | Beranda | `/` | Penjelasan singkat sistem dan tombol mulai diagnosis |
-| Diagnosis | `/diagnosis` | Daftar gejala (dikelompokkan per komponen) dengan pilihan tingkat keyakinan |
+| Diagnosis | `/diagnosis` | Daftar gejala (dikelompokkan per komponen) berupa checkbox |
 | Hasil | `/result` | Diagnosis utama, persentase, interpretasi, solusi, kemungkinan lain, tabel langkah perhitungan |
 | Basis Pengetahuan | `/knowledge-base` | Tabel kerusakan, gejala, dan aturan (MB/MD/CF) |
 | Riwayat | `/history` | Daftar diagnosis sebelumnya dari `localStorage`, bisa dibuka/dihapus |
