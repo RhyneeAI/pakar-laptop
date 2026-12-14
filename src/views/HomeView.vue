@@ -60,13 +60,6 @@ const inferenceStages = [
       'Nilai CF yang mengarah ke kerusakan yang sama digabung bertahap, diurutkan dari persentase tertinggi, lalu dilengkapi saran penanganan awal.',
   },
 ]
-
-const hardwareDamages = damages.filter((d) => d.category === 'hardware')
-const softwareDamages = damages.filter((d) => d.category === 'software')
-
-function ruleCountFor(damageCode) {
-  return rules.filter((r) => r.damageCode === damageCode).length
-}
 </script>
 
 <template>
@@ -358,101 +351,8 @@ function ruleCountFor(damageCode) {
       </div>
     </section>
 
-    <!-- Supported Damages: Hardware Grid + Featured Software Band -->
-    <section class="border-b-4 border-black bg-white px-4 py-16 sm:px-6 md:py-20">
-      <div class="mx-auto max-w-7xl space-y-10">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2
-              class="font-display relative z-0 isolate inline-block text-3xl font-black text-black uppercase sm:text-5xl"
-            >
-              Cakupan Kerusakan
-              <span
-                class="absolute -bottom-1.5 left-0 -z-10 h-4 w-full -rotate-1 border-2 border-black bg-[#BC84EE] shadow-[4px_4px_0px_#000000]"
-                aria-hidden="true"
-              />
-            </h2>
-            <p class="mt-4 max-w-2xl text-base font-semibold text-slate-700 sm:text-lg">
-              Enam komponen perangkat keras dan satu kelompok kerusakan sistem operasi yang tercakup
-              dalam basis pengetahuan.
-            </p>
-          </div>
-
-          <RouterLink
-            :to="{ name: 'knowledge-base' }"
-            class="inline-flex min-h-[44px] items-center rounded-xl border-3 border-black bg-white px-4 py-2 text-sm font-black text-black shadow-[4px_4px_0px_#000000] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#DCFD8B]"
-          >
-            Lihat Detail Aturan
-          </RouterLink>
-        </div>
-
-        <!-- 6 Hardware Components -->
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <article
-            v-for="damage in hardwareDamages"
-            :key="damage.code"
-            class="flex flex-col justify-between rounded-2xl border-4 border-black bg-[#F8FAFC] p-6 shadow-[6px_6px_0px_#000000] transition-transform duration-200 hover:-translate-y-1"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span
-                  class="rounded-lg border-2 border-black bg-[#FDD5BD] px-2.5 py-0.5 font-mono text-xs font-black text-black"
-                >
-                  {{ damage.code }}
-                </span>
-                <span class="text-xs font-extrabold text-slate-700">
-                  {{ ruleCountFor(damage.code) }} aturan
-                </span>
-              </div>
-              <h3 class="mt-3 font-display text-xl font-extrabold text-black">
-                {{ damage.name }}
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed font-medium text-slate-700">
-                {{ damage.description }}
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Featured Software Band (K07) -->
-        <article
-          v-for="damage in softwareDamages"
-          :key="damage.code"
-          class="flex flex-col justify-between gap-6 rounded-2xl border-4 border-black bg-[#DCFD8B] p-6 shadow-[8px_8px_0px_#000000] sm:p-8 lg:flex-row lg:items-center"
-        >
-          <div class="max-w-3xl space-y-2">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span
-                class="rounded-lg border-2 border-black bg-white px-2.5 py-0.5 font-mono text-xs font-black text-black"
-              >
-                {{ damage.code }}
-              </span>
-              <span
-                class="rounded-full border-2 border-black bg-[#BC84EE] px-3 py-0.5 text-xs font-black text-black uppercase"
-              >
-                Software
-              </span>
-              <span class="text-xs font-extrabold text-black">
-                {{ ruleCountFor(damage.code) }} aturan pakar
-              </span>
-            </div>
-            <h3 class="font-display text-2xl font-black text-black">{{ damage.name }}</h3>
-            <p class="text-sm leading-relaxed font-semibold text-slate-900 sm:text-base">
-              {{ damage.description }}
-            </p>
-          </div>
-          <RouterLink
-            :to="{ name: 'diagnosis' }"
-            class="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border-4 border-black bg-white px-6 py-3 text-sm font-black text-black shadow-[4px_4px_0px_#000000] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#FDD5BD]"
-          >
-            Periksa Gejala OS
-          </RouterLink>
-        </article>
-      </div>
-    </section>
-
     <!-- Disclaimer + Closing CTA -->
-    <section class="bg-dot-grid px-4 py-14 sm:px-6">
+    <section class="bg-white px-4 py-14 sm:px-6">
       <div
         class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-2xl border-4 border-black bg-white p-6 shadow-[8px_8px_0px_#000000] sm:p-8 md:flex-row md:items-center"
       >
