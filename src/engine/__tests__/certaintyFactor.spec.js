@@ -39,7 +39,7 @@ describe('diagnose', () => {
   })
 
   it('matches the worked example in docs/KNOWLEDGE_BASE.md', () => {
-    const results = diagnose(['G04', 'G05', 'G15'])
+    const results = diagnose(['G04', 'G05', 'G20'])
     const summary = results.map((r) => [r.damage.code, r.cf, r.percentage])
 
     expect(summary).toEqual([
@@ -51,10 +51,10 @@ describe('diagnose', () => {
   })
 
   it('records calculation steps in symptom code order', () => {
-    const [cooling] = diagnose(['G15', 'G05'])
+    const [cooling] = diagnose(['G20', 'G05'])
     expect(cooling.steps).toEqual([
       { symptomCode: 'G05', cf: 0.3, combinedCf: 0.3 },
-      { symptomCode: 'G15', cf: 0.8, combinedCf: 0.86 },
+      { symptomCode: 'G20', cf: 0.8, combinedCf: 0.86 },
     ])
   })
 })
@@ -63,10 +63,10 @@ describe('knowledge base integrity', () => {
   const damageCodes = new Set(damages.map((d) => d.code))
   const symptomCodes = new Set(symptoms.map((s) => s.code))
 
-  it('has 7 damages, 18 symptoms, and 25 rules', () => {
+  it('has 7 damages, 24 symptoms, and 32 rules', () => {
     expect(damages).toHaveLength(7)
-    expect(symptoms).toHaveLength(18)
-    expect(rules).toHaveLength(25)
+    expect(symptoms).toHaveLength(24)
+    expect(rules).toHaveLength(32)
   })
 
   it('only references existing damages and symptoms', () => {

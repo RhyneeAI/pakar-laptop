@@ -36,7 +36,7 @@ const summaryMetrics = [
   },
 ]
 
-const sampleInputCodes = ['G04', 'G05', 'G15']
+const sampleInputCodes = ['G04', 'G05', 'G20']
 const sampleInputSymptoms = sampleInputCodes.map((code) => symptomByCode.get(code)).filter(Boolean)
 const sampleResults = diagnose(sampleInputCodes)
 
@@ -45,7 +45,7 @@ const inferenceStages = [
     step: '01',
     title: 'Pilih Gejala yang Dialami',
     detail:
-      'Pengguna mencentang satu atau lebih gejala dari 18 indikator kerusakan fisik dan sistem operasi yang tersedia.',
+      'Pengguna mencentang satu atau lebih gejala dari 24 indikator kerusakan fisik dan sistem operasi yang tersedia.',
   },
   {
     step: '02',

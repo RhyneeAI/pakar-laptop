@@ -19,10 +19,24 @@ const footerLinks = [
           class="inline-flex min-h-[44px] items-center gap-3 rounded-lg focus-visible:outline-[#DCFD8B]"
         >
           <span
-            class="flex h-10 w-10 items-center justify-center rounded-xl border-3 border-black bg-[#DCFD8B] font-display text-sm font-extrabold text-black"
+            class="flex h-10 w-10 items-center justify-center rounded-xl border-3 border-black bg-[#DCFD8B] shadow-[3px_3px_0px_#000000]"
             aria-hidden="true"
           >
-            CF
+            <svg
+              class="h-5 w-5 text-black"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+            >
+              <rect x="3" y="4" width="18" height="12" rx="2" />
+              <path d="M2 20h20" stroke-linecap="round" />
+              <path
+                d="M8 10h2l1.5-2.5L13 12.5 14.5 10H16"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
           </span>
           <span class="font-display text-xl font-bold text-white">PakarLaptop</span>
         </RouterLink>
@@ -48,13 +62,8 @@ const footerLinks = [
       </nav>
     </div>
 
-    <div
-      class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 border-t-4 border-slate-700 pt-6 sm:flex-row sm:items-center"
-    >
-      <p class="font-mono text-sm font-bold text-[#DCFD8B]">// metode_certainty_factor</p>
-      <p class="text-sm font-semibold text-slate-300">
-        © {{ year }} Teknik Informatika, Universitas Suryakancana
-      </p>
+    <div class="mx-auto flex max-w-7xl items-center justify-end border-t-4 border-slate-700 pt-6">
+      <p class="text-sm font-semibold text-slate-300">© {{ year }} RhyneeAI</p>
     </div>
   </footer>
 </template>

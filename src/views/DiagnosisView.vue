@@ -20,25 +20,25 @@ const symptomGroups = [
     id: 'power',
     title: 'Daya, Baterai & Adaptor',
     badgeBg: 'bg-[#FDD5BD]',
-    codes: ['G01', 'G08', 'G09', 'G10', 'G11'],
+    codes: ['G01', 'G11', 'G12', 'G13', 'G14', 'G16'],
   },
   {
     id: 'display',
     title: 'Layar & Tampilan',
     badgeBg: 'bg-[#BC84EE]',
-    codes: ['G02', 'G12', 'G13', 'G14'],
+    codes: ['G02', 'G17', 'G18', 'G19'],
   },
   {
     id: 'hardware',
     title: 'Suhu, Kipas & Sinyal Fisik',
     badgeBg: 'bg-[#FF823A]',
-    codes: ['G03', 'G06', 'G15', 'G16'],
+    codes: ['G03', 'G06', 'G07', 'G15', 'G20', 'G21', 'G22'],
   },
   {
     id: 'system',
     title: 'Performa, Booting & Sistem',
     badgeBg: 'bg-[#DCFD8B]',
-    codes: ['G04', 'G05', 'G07', 'G17', 'G18'],
+    codes: ['G04', 'G05', 'G08', 'G09', 'G10', 'G23', 'G24'],
   },
 ]
 
@@ -136,7 +136,8 @@ function handleReset() {
               Tidak ada gejala yang cocok dengan "{{ searchQuery }}"
             </p>
             <p class="mt-1 text-sm font-medium text-slate-600">
-              Coba kata kunci lain atau hapus filter untuk melihat seluruh 18 gejala.
+              Coba kata kunci lain atau hapus filter untuk melihat seluruh
+              {{ symptoms.length }} gejala.
             </p>
             <button
               type="button"

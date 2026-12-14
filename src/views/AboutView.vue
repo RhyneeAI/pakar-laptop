@@ -3,10 +3,10 @@ import PageHeader from '@/components/common/PageHeader.vue'
 import { interpretations } from '@/data/knowledgeBase'
 
 const teamMembers = [
+  'Luhung Lugina',
   'Muhammad Hasby Ash Shiddiqie',
   'Charlee',
   'Ivan Destian',
-  'Luhung Lugina',
   'Zahran',
 ]
 

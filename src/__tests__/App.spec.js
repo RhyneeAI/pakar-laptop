@@ -50,7 +50,7 @@ describe('App', () => {
     expect(menuButton.attributes('aria-expanded')).toBe('false')
   })
 
-  it('validates empty diagnosis, computes result for G04+G05+G15, and saves history', async () => {
+  it('validates empty diagnosis, computes result for G04+G05+G20, and saves history', async () => {
     const wrapper = await mountAppAt('/diagnosis')
 
     expect(wrapper.findAll('input[type="checkbox"]')).toHaveLength(symptoms.length)
@@ -59,7 +59,7 @@ describe('App', () => {
     await submitBtn.trigger('click')
     expect(wrapper.text()).toContain('Pilih minimal 1 gejala sebelum memproses diagnosis.')
 
-    for (const code of ['G04', 'G05', 'G15']) {
+    for (const code of ['G04', 'G05', 'G20']) {
       await wrapper.find(`#symptom-${code}`).setValue(true)
     }
     await submitBtn.trigger('click')
@@ -100,6 +100,7 @@ describe('App', () => {
     await router.push('/about')
     await flushPromises()
     expect(wrapper.text()).toContain('Rumus Metode Certainty Factor')
+    expect(wrapper.text()).toContain('Luhung Lugina')
     expect(wrapper.text()).toContain('Universitas Suryakancana')
   })
 })
