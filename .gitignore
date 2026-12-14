@@ -36,3 +36,4 @@ pnpm-debug.log*
 *.tsbuildinfo
 __screenshots__/
 *.timestamp-*-*.mjs
+.antislop-pixel/

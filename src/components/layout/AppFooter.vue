@@ -1,12 +1,60 @@
 <script setup>
 const year = new Date().getFullYear()
+
+const footerLinks = [
+  { to: { name: 'home' }, label: 'Beranda' },
+  { to: { name: 'diagnosis' }, label: 'Diagnosis' },
+  { to: { name: 'knowledge-base' }, label: 'Basis Pengetahuan' },
+  { to: { name: 'history' }, label: 'Riwayat' },
+  { to: { name: 'about' }, label: 'Tentang' },
+]
 </script>
 
 <template>
-  <footer class="border-t border-slate-200 bg-white">
-    <div class="mx-auto max-w-5xl px-4 py-4 text-center text-xs text-slate-500">
-      © {{ year }} Teknik Informatika, Universitas Suryakancana. Hasil diagnosis bersifat awal dan
-      tidak menggantikan pemeriksaan teknisi.
+  <footer class="border-t-8 border-[#BC84EE] bg-slate-900 px-4 pt-14 pb-10 text-white sm:px-6">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 pb-12 md:grid-cols-2">
+      <div class="space-y-4">
+        <RouterLink
+          :to="{ name: 'home' }"
+          class="inline-flex min-h-[44px] items-center gap-3 rounded-lg focus-visible:outline-[#DCFD8B]"
+        >
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-xl border-3 border-black bg-[#DCFD8B] font-display text-sm font-extrabold text-black"
+            aria-hidden="true"
+          >
+            CF
+          </span>
+          <span class="font-display text-xl font-bold text-white">PakarLaptop</span>
+        </RouterLink>
+        <p class="max-w-xl text-sm leading-relaxed text-slate-300">
+          Sistem pakar diagnosis awal kerusakan laptop berbasis web dengan metode Certainty Factor.
+          Hasil persentase merupakan tingkat keyakinan aturan pakar dan tidak menggantikan
+          pemeriksaan langsung oleh teknisi.
+        </p>
+      </div>
+
+      <nav aria-label="Navigasi footer" class="flex flex-col md:items-end md:justify-center">
+        <p class="mb-3 text-xs font-bold tracking-wider text-[#DCFD8B] uppercase">Menu Aplikasi</p>
+        <ul class="flex flex-wrap gap-2.5">
+          <li v-for="link in footerLinks" :key="link.label">
+            <RouterLink
+              :to="link.to"
+              class="inline-flex min-h-[44px] items-center rounded-xl border-2 border-slate-700 bg-slate-800 px-4 py-2 text-sm font-bold text-slate-100 transition-colors hover:border-[#DCFD8B] hover:text-[#DCFD8B] focus-visible:outline-[#DCFD8B]"
+            >
+              {{ link.label }}
+            </RouterLink>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div
+      class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 border-t-4 border-slate-700 pt-6 sm:flex-row sm:items-center"
+    >
+      <p class="font-mono text-sm font-bold text-[#DCFD8B]">// metode_certainty_factor</p>
+      <p class="text-sm font-semibold text-slate-300">
+        © {{ year }} Teknik Informatika, Universitas Suryakancana
+      </p>
     </div>
   </footer>
 </template>
