@@ -27,6 +27,15 @@ export const useDiagnosisStore = defineStore('diagnosis', () => {
     return results.value
   }
 
+  /**
+   * Populate selected symptoms (e.g. from a saved history entry) and recompute results.
+   * @param {string[]} codes
+   */
+  function loadFromSymptoms(codes) {
+    selectedSymptomCodes.value = [...codes].sort()
+    return runDiagnosis()
+  }
+
   function reset() {
     selectedSymptomCodes.value = []
     results.value = []
@@ -40,6 +49,7 @@ export const useDiagnosisStore = defineStore('diagnosis', () => {
     isSelected,
     toggleSymptom,
     runDiagnosis,
+    loadFromSymptoms,
     reset,
   }
 })

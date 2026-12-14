@@ -204,8 +204,8 @@ Wajib ada unit test, minimal: kombinasi positif, negatif, beda tanda, dan contoh
 3. [x] Scaffold project Vue 3 + Vite + JS + Tailwind + Pinia + Router + Vitest
 4. [x] Implementasi `knowledgeBase.js`
 5. [x] Implementasi mesin CF + unit test
-6. [ ] Halaman Diagnosis & Hasil
-7. [ ] Halaman Basis Pengetahuan, Riwayat, Tentang
+6. [x] Halaman Diagnosis & Hasil
+7. [x] Halaman Basis Pengetahuan, Riwayat, Tentang
 8. [ ] Polishing UI, responsive, aksesibilitas
 9. [ ] Deploy ke static hosting & hubungkan ke GitHub
 10. [ ] Sinkronisasi hasil ke dokumen laporan
